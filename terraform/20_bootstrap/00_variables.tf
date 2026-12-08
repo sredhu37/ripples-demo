@@ -1,30 +1,15 @@
 variable "project" {
   type        = string
-  description = "Google Cloud project ID"
+  description = "GCP project name"
+  default     = "sredhu37-test-12"
 }
 
-variable "github_owner" {
+variable "creation_suffix" {
   type        = string
-  description = "GitHub repository owner login"
+  description = "Suffix for each recreated environment"
+  default     = "03"
 }
 
-variable "github_owner_id" {
-  type        = string
-  description = "Numeric GitHub owner ID as a string"
-}
-
-variable "github_repository" {
-  type        = string
-  description = "Full GitHub repository name, owner/repository"
-}
-
-variable "github_repository_id" {
-  type        = string
-  description = "Numeric GitHub repository ID as a string"
-}
-
-variable "region" {
-  type        = string
-  description = "Google Cloud region"
-  default     = "europe-west1"
+locals {
+  github_pool_id = "github-actions-pool-${var.creation_suffix}"
 }

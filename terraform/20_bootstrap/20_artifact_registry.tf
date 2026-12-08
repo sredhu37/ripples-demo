@@ -7,13 +7,11 @@ module "artifact_registry" {
   version = "~> 0.9"
 
   project_id    = var.project
-  location      = var.region
+  location      = "europe-west1"
   format        = "docker"
   repository_id = "ripples-demo"
 
-  members = {
-    writers = ["principalSet://iam.googleapis.com/projects/${data.google_project.current.number}/locations/global/workloadIdentityPools/${google_iam_workload_identity_pool.github.workload_identity_pool_id}/attribute.repository_id/${var.github_repository_id}"]
-  }
+  members = { "writers" = ["principalSet://iam.googleapis.com/projects/${data.google_project.current.number}/locations/global/workloadIdentityPools/${local.github_pool_id}/attribute.repository_id/1438972823"] }
 
-  depends_on = [google_iam_workload_identity_pool_provider.github]
+  depends_on = [google_iam_workload_identity_pool_provider.github-actions-provider]
 }
