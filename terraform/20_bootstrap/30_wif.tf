@@ -11,8 +11,11 @@ resource "google_iam_workload_identity_pool_provider" "github" {
   attribute_condition                = "assertion.repository_owner == ${jsonencode(var.github_owner)} && assertion.repository_owner_id == ${jsonencode(var.github_owner_id)} && assertion.repository == ${jsonencode(var.github_repository)} && assertion.repository_id == ${jsonencode(var.github_repository_id)}"
 
   attribute_mapping = {
-    "google.subject"          = "assertion.sub"
-    "attribute.repository_id" = "assertion.repository_id"
+    "google.subject"                = "assertion.sub"
+    "attribute.repository"          = "assertion.repository"
+    "attribute.repository_id"       = "assertion.repository_id"
+    "attribute.repository_owner"    = "assertion.repository_owner"
+    "attribute.repository_owner_id" = "assertion.repository_owner_id"
   }
 
   oidc {
