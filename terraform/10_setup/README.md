@@ -1,13 +1,7 @@
 # Project APIs
 
-This configuration enables APIs in an existing Google Cloud project. Create your own project and a private GCS bucket for Terraform state first. Do not use another student's project or bucket.
+> **Warning:** This practice configuration names Sunny's Google Cloud project and GCS state bucket. Do not use his project or the same state for your own work. Before initializing, replace the project, provider settings, bucket and state prefix with your own. Never use an existing state without first reviewing a plan and understanding its resources.
 
-From this directory, initialize the backend using your bucket name:
+This lesson enables IAM, Compute, Artifact Registry, Secret Manager and Kubernetes Engine APIs. Create your own Google Cloud project and private state bucket first. The provider has a hard-coded project as well as a project variable, so update both to match. Review the plan before applying or destroying anything. Enabling or disabling services can affect other resources.
 
-```sh
-terraform init -backend-config="bucket=YOUR_STATE_BUCKET" -backend-config="prefix=10-setup"
-```
-
-Set the `project` variable to your own project ID, review `terraform plan`, and apply only after checking the project and planned changes. The state bucket and project are managed separately from this configuration.
-
-Enabling services can affect a project beyond this exercise. Review the destroy plan before removing anything.
+This checkpoint has not been cloud-tested.

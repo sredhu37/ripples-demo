@@ -1,16 +1,11 @@
 variable "project" {
   type        = string
-  description = "Google Cloud project ID"
-}
-
-variable "region" {
-  type        = string
-  description = "Google Cloud region"
-  default     = "europe-west1"
+  description = "GCP project name"
+  default     = "sredhu37-test-12"
 }
 
 variable "api_list" {
   type        = set(string)
-  description = "Project APIs to enable"
-  default     = ["iam", "compute", "artifactregistry", "container"]
+  description = "List of APIs to enable"
+  default     = ["iam", "compute", "artifactregistry", "secretmanager", "container"]
 }

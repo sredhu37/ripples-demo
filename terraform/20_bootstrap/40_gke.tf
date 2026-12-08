@@ -1,3 +1,4 @@
+# google_client_config and kubernetes provider must be explicitly specified like the following.
 data "google_client_config" "default" {}
 
 provider "kubernetes" {
@@ -7,29 +8,89 @@ provider "kubernetes" {
 }
 
 module "gke" {
-  source  = "terraform-google-modules/kubernetes-engine/google"
-  version = "47.1.0"
-
-  project_id          = var.project
-  name                = "gke-test-1"
-  region              = var.region
-  zones               = ["${var.region}-b", "${var.region}-c", "${var.region}-d"]
-  network             = "default"
-  subnetwork          = "default"
-  ip_range_pods       = null
-  ip_range_services   = null
-  deletion_protection = false
+  source                     = "terraform-google-modules/kubernetes-engine/google"
+  project_id                 = var.project
+  name                       = "gke-test-1"
+  region                     = "europe-west1"
+  zones                      = ["europe-west1-b", "europe-west1-c", "europe-west1-d"]
+  network                    = "default"
+  subnetwork                 = "default"
+  ip_range_pods              = null
+  ip_range_services          = null
+  http_load_balancing        = true
+  network_policy             = false
+  horizontal_pod_autoscaling = true
+  filestore_csi_driver       = false
+  dns_cache                  = false
+  deletion_protection        = false
 
   node_pools = [
     {
-      name               = "default-node-pool"
-      machine_type       = "e2-medium"
-      node_locations     = "${var.region}-b,${var.region}-c"
-      min_count          = 1
-      max_count          = 10
-      spot               = true
-      preemptible        = false
-      initial_node_count = 2
-    }
+      name                       = "default-node-pool"
+      machine_type               = "e2-medium"
+      node_locations             = "europe-west1-b,europe-west1-c"
+      min_count                  = 1
+      max_count                  = 10
+      local_ssd_count            = 0
+      spot                       = true
+      disk_size_gb               = 100
+      disk_type                  = "pd-standard"
+      image_type                 = "COS_CONTAINERD"
+      enable_gcfs                = false
+      enable_gvnic               = false
+      logging_variant            = "DEFAULT"
+      auto_repair                = true
+      auto_upgrade               = true
+      preemptible                = false
+      initial_node_count         = 2
+      accelerator_count          = 0
+      accelerator_type           = "nvidia-l4"
+      gpu_driver_version         = "LATEST"
+      gpu_sharing_strategy       = "TIME_SHARING"
+      max_shared_clients_per_gpu = 2
+    },
   ]
+
+  node_pools_oauth_scopes = {
+    all = [
+      "https://www.googleapis.com/auth/logging.write",
+      "https://www.googleapis.com/auth/monitoring",
+    ]
+  }
+
+  node_pools_labels = {
+    all = {}
+
+    default-node-pool = {
+      default-node-pool = true
+    }
+  }
+
+  node_pools_metadata = {
+    all = {}
+
+    default-node-pool = {
+      node-pool-metadata-custom-value = "my-node-pool"
+    }
+  }
+
+  node_pools_taints = {
+    all = []
+
+    default-node-pool = [
+      {
+        key    = "default-node-pool"
+        value  = true
+        effect = "PREFER_NO_SCHEDULE"
+      },
+    ]
+  }
+
+  node_pools_tags = {
+    all = []
+
+    default-node-pool = [
+      "default-node-pool",
+    ]
+  }
 }
