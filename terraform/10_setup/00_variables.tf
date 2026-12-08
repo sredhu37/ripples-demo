@@ -12,5 +12,5 @@ variable "region" {
 variable "api_list" {
   type        = set(string)
   description = "Project APIs to enable"
-  default     = ["iam", "compute"]
+  default     = ["iam", "compute", "artifactregistry"]
 }
